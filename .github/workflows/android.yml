@@ -47,6 +47,10 @@ jobs:
         run: |
           haxe -cp commandline -D analyzer-optimize --run Main setup -s
 
+      - name: Install Lime build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-bin wayland-protocols
       - name: Configure Android
         run: |
           haxelib run lime rebuild cpp
